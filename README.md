@@ -24,7 +24,7 @@ $$\min \sum_i f_i x_i + \sum_i \sum_j C_{ij} z_{ij}$$
 
 $$\sum_j z_{ij} = 1 \quad \forall i \qquad\qquad z_{ij} \le x_j \quad \forall i, j$$
 
-**3. Our extension (CFLP).** The original model has no limit on the size of a station. We added one:
+**3. My extension (CFLP).** The original model has no limit on the size of a station. I added one:
 
 $$\sum_i \rho(i,j) Q_i z_{ij} \le MaxCap \cdot x_j \quad \forall j$$
 
@@ -69,7 +69,7 @@ Without a capacity limit, the best network depends on the daily setup cost $f$ o
 
 ### Differences from the article
 
-Two values printed in the article's 3-node example do not match our calculation. The optimal solution is not affected.
+Two values printed in the article's 3-node example do not match my calculation. The optimal solution is not affected.
 
 - **Orders served by Node 2 (Example 2):** the article gives 4.85, but its own formula gives 2 + (1 + 3) × 0.95 = **5.80**. Lost demand is therefore 3.33% instead of 19.17%, and the station needs 6 lockers instead of 5.
 - **Objective value for stations at Nodes 1 and 2 (Table 1):** the article gives −6.725, but the calculation gives 4 − 2 − 4 − 3 × 1.5 × 0.95 = **−6.275**.
@@ -99,6 +99,10 @@ oplrun cflp.mod cflp.dat
 ## Limitations
 
 The results come from one small example and should not be generalized without testing larger networks. The article also includes a 96-node Toronto case, but it does not publish the distances between the nodes, so that case could not be solved again here.
+
+## About
+
+AI tools were used as an aid during development.
 
 ## Reference
 
